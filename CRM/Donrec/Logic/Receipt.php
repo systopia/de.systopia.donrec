@@ -527,11 +527,12 @@ class CRM_Donrec_Logic_Receipt extends CRM_Donrec_Logic_ReceiptTokens {
 
       FROM `$receipt_table_name`                           AS receipt
 
-      RIGHT JOIN `$item_table_name`                        AS item
+      LEFT JOIN `$item_table_name`                         AS item
         ON   item.`$item_fields[issued_in]` = receipt.`id`
         AND  item.`$item_fields[status]`    = receipt.`$receipt_fields[status]`
 
-      WHERE receipt.`id` = $receipt_id";
+      WHERE receipt.`id` = $receipt_id
+      GROUP BY receipt.`id`";
 
     CRM_Core_DAO::disableFullGroupByMode();
     /** @var \CRM_Core_DAO $result */

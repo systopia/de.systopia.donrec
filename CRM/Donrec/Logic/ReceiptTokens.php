@@ -237,8 +237,9 @@ abstract class CRM_Donrec_Logic_ReceiptTokens {
     }
 
     // ADD watermarks
-    $profile = CRM_Donrec_Logic_Profile::getProfile($values['profile_id'] ?? NULL);
-    // phpcs:disable Generic.CodeAnalysis.EmptyStatement.DetectedIf
+    $profile = !empty($values['profile_id'])
+      ? CRM_Donrec_Logic_Profile::getProfile($values['profile_id'])
+      : CRM_Donrec_Logic_Profile::getDefaultProfile();    // phpcs:disable Generic.CodeAnalysis.EmptyStatement.DetectedIf
     if (isset($values['status']) && $values['status'] == 'ORIGINAL') {
     // phpcs:enable
       // nothing to do in this case.
